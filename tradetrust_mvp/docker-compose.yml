@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/app
+      - ./backend/database.db:/app/database.db
+    environment:
+      - PORT=4000
+      - JWT_SECRET=change_me_to_a_random_string
+      - ADMIN_KEY=change_admin_key
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:4000
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
+networks:
+  app-network:
+    driver: bridge
